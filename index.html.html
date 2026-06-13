@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kearifan Lokal Wonosobo – Media Pembelajaran IPAS Kelas IV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0f4c2a;
+    --green-main: #1a6b3a;
+    --green-mid: #2d9b5a;
+    --green-light: #e6f5ec;
+    --green-pale: #f0faf4;
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --blue: #1d6fa4;
+    --blue-light: #e6f2fb;
+    --text-main: #1a2e1e;
+    --text-body: #3d5c46;
+    --text-muted: #6b8c74;
+    --text-light: #9cb8a4;
+    --bg: #f5fbf7;
+    --bg-card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 4px rgba(0,80,30,0.06);
+    --shadow-md: 0 4px 16px rgba(0,80,30,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,80,30,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green-dark);
+    padding: 0 24px;
+    display: flex; align-items: center; height: 58px;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .nav-brand {
+    font-size: 15px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; gap: 9px;
+    text-decoration: none; margin-right: auto;
+    white-space: nowrap;
+  }
+  .nav-brand span { font-size: 22px; }
+  .nav-links { display: flex; gap: 2px; }
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px; font-weight: 500;
+    padding: 7px 14px; border-radius: 22px;
+    cursor: pointer; border: none; background: transparent;
+    transition: all 0.2s; white-space: nowrap;
+    text-decoration: none; display: block;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.15); color: #fff;
+  }
+  .hamburger {
+    display: none; background: none; border: none;
+    color: #fff; font-size: 24px; cursor: pointer; padding: 4px;
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; flex-direction: column; gap: 4px;
+      position: absolute; top: 58px; left: 0; right: 0;
+      background: var(--green-dark); padding: 12px 20px 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 99;
+    }
+    .nav-links.open { display: flex; }
+    .hamburger { display: block; }
+    .nav-brand { font-size: 13px; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-main);
+    padding: 60px 24px 56px;
+    position: relative; overflow: hidden;
+    min-height: 380px;
+    display: flex; align-items: center;
+  }
+  .hero-decor {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 900px; margin: 0 auto; width: 100%;
+    display: flex; align-items: center; gap: 48px;
+    position: relative; z-index: 1;
+  }
+  .hero-text { flex: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); color: #fff;
+    font-size: 12px; font-weight: 600; letter-spacing: .5px;
+    padding: 5px 14px; border-radius: 22px; margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700; color: #fff; line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero-title em { color: #7fe8a6; font-style: normal; }
+  .hero-sub {
+    font-size: 15px; color: rgba(255,255,255,0.8);
+    line-height: 1.7; margin-bottom: 28px; max-width: 420px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-hero-primary {
+    background: #fff; color: var(--green-main);
+    font-size: 14px; font-weight: 700;
+    padding: 11px 24px; border-radius: 26px;
+    border: none; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .btn-hero-outline {
+    background: transparent; color: #fff;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 26px;
+    border: 2px solid rgba(255,255,255,0.5);
+    cursor: pointer; transition: background .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-hero-outline:hover { background: rgba(255,255,255,0.15); }
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 12px;
+    min-width: 148px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.13);
+    border-radius: var(--radius-md);
+    padding: 14px 18px; text-align: center;
+    animation: floatBob 3s ease-in-out infinite;
+  }
+  .hero-stat:nth-child(2) { animation-delay: .6s; }
+  .hero-stat:nth-child(3) { animation-delay: 1.2s; }
+  .hero-stat .num { font-size: 26px; font-weight: 700; color: #fff; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  @keyframes floatBob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px 44px; }
+    .hero-inner { flex-direction: column; gap: 28px; }
+    .hero-stats { flex-direction: row; min-width: unset; width: 100%; }
+    .hero-stat { flex: 1; }
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .section { padding: 56px 24px; }
+  .section-alt { background: var(--bg-card); }
+  .section-green { background: var(--green-pale); }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--green-mid); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(20px, 3vw, 28px); font-weight: 700;
+    color: var(--text-main); margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 14px; color: var(--text-body);
+    line-height: 1.7; max-width: 580px; margin-bottom: 32px;
+  }
+
+  /* ── TP CARDS ── */
+  .tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+  .tp-card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    border: 1.5px solid var(--green-light);
+    padding: 22px 22px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .tp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .tp-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    font-size: 12px; font-weight: 700; margin-bottom: 12px;
+  }
+  .tp-badge.c4 { background: var(--green-light); color: var(--green-main); }
+  .tp-badge.c5 { background: var(--blue-light); color: var(--blue); }
+  .tp-card h3 { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 7px; }
+  .tp-card p { font-size: 13px; color: var(--text-body); line-height: 1.65; }
+
+  /* ── BUDAYA GRID ── */
+  .budaya-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px,1fr)); gap: 14px; }
+  .b-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    overflow: hidden; cursor: pointer;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    animation: fadeSlideUp .5s ease both;
+  }
+  .b-card:nth-child(1){animation-delay:.05s} .b-card:nth-child(2){animation-delay:.1s}
+  .b-card:nth-child(3){animation-delay:.15s} .b-card:nth-child(4){animation-delay:.2s}
+  .b-card:nth-child(5){animation-delay:.25s} .b-card:nth-child(6){animation-delay:.3s}
+  .b-card:hover { transform: translateY(-4px); border-color: var(--green-mid); box-shadow: var(--shadow-md); }
+  .b-card.selected { border: 2.5px solid var(--green-mid); box-shadow: var(--shadow-md); }
+  .b-img {
+    height: 88px; display: flex; align-items: center;
+    justify-content: center; font-size: 44px;
+    position: relative;
+  }
+  .b-body { padding: 10px 12px 12px; }
+  .b-name { font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
+  .b-cat { font-size: 11px; color: var(--text-muted); }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    border: 1.5px solid var(--green-light);
+    padding: 22px; margin-top: 16px;
+    display: none; animation: fadeSlideUp .3s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .detail-panel.open { display: block; }
+  .detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .detail-icon { font-size: 40px; }
+  .detail-title { font-size: 17px; font-weight: 700; color: var(--text-main); }
+  .detail-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .tag {
+    background: var(--green-light); color: var(--green-main);
+    font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .detail-text { font-size: 14px; color: var(--text-body); line-height: 1.7; }
+
+  /* ── VIDEO SECTION ── */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; margin-bottom: 24px; }
+  .vid-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .vid-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .vid-thumb {
+    height: 130px; background: #0f2918;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    cursor: pointer; text-decoration: none;
+    position: relative; overflow: hidden;
+  }
+  .vid-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a4d2e 0%, #0a1f12 100%);
+    opacity: .85;
+  }
+  .play-circle {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    transition: background .2s, transform .2s;
+  }
+  .vid-thumb:hover .play-circle { background: rgba(255,255,255,0.3); transform: scale(1.1); }
+  .play-triangle {
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 18px solid #fff;
+    margin-left: 3px;
+  }
+  .yt-badge {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 5px;
+    background: #E24B4A; color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+  }
+  .vid-info { padding: 12px 14px; }
+  .vid-info h4 { font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+  .vid-info p { font-size: 12px; color: var(--text-muted); }
+
+  /* ── KUIS ── */
+  .kuis-wrap {
+    background: var(--bg-card); border-radius: var(--radius-xl);
+    border: 1.5px solid var(--green-light);
+    padding: 28px; box-shadow: var(--shadow-sm);
+  }
+  .kuis-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  .kuis-title { font-size: 17px; font-weight: 700; color: var(--text-main); }
+  .kuis-badge {
+    font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 20px;
+  }
+  .kuis-badge.pre { background: var(--amber-light); color: #92400e; }
+  .kuis-badge.post { background: var(--blue-light); color: var(--blue); }
+  .progress-bar-wrap {
+    height: 6px; background: var(--green-light);
+    border-radius: 3px; margin-bottom: 22px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--green-mid);
+    border-radius: 3px; transition: width .4s ease;
+  }
+  .kuis-question { font-size: 15px; font-weight: 600; color: var(--text-main); line-height: 1.55; margin-bottom: 16px; }
+  .kuis-options { display: flex; flex-direction: column; gap: 10px; }
+  .kuis-opt {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: var(--radius-md); padding: 12px 16px;
+    font-size: 14px; color: var(--text-main);
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; gap: 12px;
+    text-align: left;
+  }
+  .kuis-opt:hover { border-color: var(--green-mid); background: var(--green-pale); }
+  .kuis-opt.correct { background: #e6f5ec; border-color: var(--green-mid); color: var(--green-dark); animation: popIn .35s ease; }
+  .kuis-opt.wrong { background: #fef2f2; border-color: #f87171; color: #7f1d1d; }
+  .opt-letter {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .kuis-feedback {
+    margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; display: none; animation: fadeSlideUp .25s ease;
+  }
+  .kuis-feedback.show { display: block; }
+  .kuis-feedback.ok { background: #dcfce7; color: #14532d; }
+  .kuis-feedback.no { background: #fee2e2; color: #7f1d1d; }
+  .kuis-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .kuis-counter { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .btn-next {
+    background: var(--green-main); color: #fff;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 22px; border: none;
+    cursor: pointer; transition: transform .15s, opacity .15s;
+    display: none; animation: fadeSlideUp .2s ease;
+  }
+  .btn-next:hover { opacity: .9; transform: translateY(-1px); }
+
+  @keyframes popIn {
+    0% { transform: scale(.95); } 60% { transform: scale(1.03); } 100% { transform: scale(1); }
+  }
+
+  /* ── HASIL KUIS ── */
+  .hasil-wrap {
+    background: var(--bg-card); border-radius: var(--radius-xl);
+    border: 1.5px solid var(--green-light);
+    padding: 36px; text-align: center; display: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .hasil-wrap.show { display: block; animation: fadeSlideUp .4s ease; }
+  .skor-ring { position: relative; width: 90px; height: 90px; margin: 0 auto 16px; }
+  .skor-ring svg { transform: rotate(-90deg); }
+  .skor-num {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: var(--text-main);
+  }
+  .hasil-title { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+  .hasil-msg { font-size: 14px; color: var(--text-body); margin-bottom: 22px; }
+  .hasil-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── STEPS ── */
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-row {
+    display: flex; gap: 18px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+    animation: fadeSlideUp .45s ease both;
+  }
+  .step-row:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 36px; height: 36px; background: var(--green-main);
+    color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body h4 { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+  .step-body p { font-size: 13px; color: var(--text-body); line-height: 1.65; }
+
+  /* ── CHECKLIST ── */
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 10px; }
+  .check-item {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .check-icon {
+    min-width: 22px; height: 22px; background: var(--green-light);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin-top: 1px;
+  }
+  .check-icon svg { width: 12px; height: 12px; stroke: var(--green-main); stroke-width: 2.5; fill: none; }
+  .check-item span { font-size: 13px; color: var(--text-body); line-height: 1.5; }
+
+  /* ── PETA ── */
+  .map-wrap {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: var(--shadow-sm); margin-bottom: 28px;
+  }
+  .map-visual { height: 180px; background: #c8e6c9; position: relative; overflow: hidden; }
+  .map-meta { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .map-meta-name { font-size: 14px; font-weight: 700; color: var(--text-main); }
+  .map-meta-coord { font-size: 12px; color: var(--text-muted); }
+
+  /* ── LINK BAR ── */
+  .link-bar {
+    background: var(--bg-card); border: 1.5px solid var(--green-light);
+    border-radius: var(--radius-lg); padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .link-bar-icon { font-size: 20px; color: var(--green-main); flex-shrink: 0; }
+  .link-bar-text { flex: 1; min-width: 180px; }
+  .link-bar-text .lb-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+  .link-bar-text a { font-size: 14px; font-weight: 700; color: var(--green-main); text-decoration: none; word-break: break-all; }
+  .link-bar-text a:hover { text-decoration: underline; }
+  .btn-copy {
+    background: var(--green-light); color: var(--green-main);
+    font-size: 13px; font-weight: 600;
+    padding: 8px 18px; border-radius: 22px; border: none;
+    cursor: pointer; transition: background .2s; white-space: nowrap;
+  }
+  .btn-copy:hover { background: #c7ecd7; }
+
+  /* ── DEVICE COMPAT ── */
+  .device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 12px; margin-bottom: 28px; }
+  .device-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    border: 1px solid var(--border); padding: 16px 10px;
+    text-align: center; box-shadow: var(--shadow-sm);
+  }
+  .device-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+  .device-card .dc-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
+  .device-card .dc-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── LK TABLE ── */
+  .lk-wrap {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .lk-head { background: var(--green-main); padding: 14px 20px; }
+  .lk-head h3 { font-size: 15px; font-weight: 700; color: #fff; }
+  .lk-head p { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+  .lk-body { padding: 16px 20px; }
+  .lk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lk-table th { text-align: left; padding: 9px 10px; background: var(--bg); color: var(--text-muted); font-weight: 600; font-size: 12px; border-bottom: 2px solid var(--border); }
+  .lk-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  .lk-table input {
+    width: 100%; padding: 7px 10px; border-radius: 7px;
+    border: 1.5px solid var(--border); font-size: 13px;
+    font-family: inherit; background: var(--bg);
+    color: var(--text-main); transition: border-color .2s;
+  }
+  .lk-table input:focus { outline: none; border-color: var(--green-mid); background: #fff; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--green-main); border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .cta-banner h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .cta-banner p { font-size: 13px; color: rgba(255,255,255,.75); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark); padding: 32px 24px;
+    text-align: center;
+  }
+  footer .ft-logo { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  footer p { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.7; }
+  footer .ft-link { color: rgba(255,255,255,.75); text-decoration: none; }
+  footer .ft-link:hover { color: #fff; }
+
+  /* ── UTILITY ── */
+  .btn-green {
+    background: var(--green-main); color: #fff;
+    font-size: 14px; font-weight: 700;
+    padding: 11px 24px; border-radius: 24px; border: none;
+    cursor: pointer; transition: transform .15s, opacity .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-green:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-outline-green {
+    background: transparent; color: var(--green-main);
+    font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 24px;
+    border: 2px solid var(--green-main); cursor: pointer;
+    transition: background .2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline-green:hover { background: var(--green-pale); }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-32 { margin-top: 32px; }
+  .flex-end { display: flex; justify-content: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <a href="#beranda" class="nav-brand">
+    <span>🌿</span> Kearifan Lokal Wonosobo
+  </a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#beranda" class="nav-link active" onclick="closeMenu()">Beranda</a>
+    <a href="#materi" class="nav-link" onclick="closeMenu()">Materi</a>
+    <a href="#video" class="nav-link" onclick="closeMenu()">Video</a>
+    <a href="#kuis" class="nav-link" onclick="closeMenu()">Kuis</a>
+    <a href="#panduan" class="nav-link" onclick="closeMenu()">Panduan</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="beranda">
+  <div class="hero-decor" style="width:320px;height:320px;right:-80px;top:-100px"></div>
+  <div class="hero-decor" style="width:180px;height:180px;left:-50px;bottom:-40px"></div>
+  <div class="hero-decor" style="width:100px;height:100px;right:200px;bottom:20px"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">📚 IPAS · Kelas IV SD · Bab 7</div>
+      <h1 class="hero-title">Kearifan Lokal<br><em>Wonosobo</em> 🏔️</h1>
+      <p class="hero-sub">Jelajahi tradisi, kesenian, dan kearifan leluhur Kabupaten Wonosobo yang kaya makna bagi kehidupan masyarakat.</p>
+      <div class="hero-btns">
+        <a href="#materi" class="btn-hero-primary">Mulai Eksplorasi</a>
+        <a href="#kuis" class="btn-hero-outline">Ikut Kuis</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6</div><div class="lbl">Kearifan Lokal</div></div>
+      <div class="hero-stat"><div class="num">10</div><div class="lbl">Soal Kuis</div></div>
+      <div class="hero-stat"><div class="num">C4–C5</div><div class="lbl">Kognitif Bloom</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAPAIAN PEMBELAJARAN ═══ -->
+<section class="section section-alt" id="cp">
+  <div class="container">
+    <div class="section-eyebrow">Capaian Pembelajaran</div>
+    <h2 class="section-title">Apa yang akan dipelajari?</h2>
+    <p class="section-desc">Murid mampu mengklasifikasikan ragam budaya dan keterkaitannya dengan masyarakat, serta upaya melestarikannya.</p>
+    <div class="tp-grid">
+      <div class="tp-card">
+        <div class="tp-badge c4">TP1</div>
+        <h3>Menganalisis Kearifan Lokal (C4)</h3>
+        <p>Melalui eksplorasi Google Sites tentang kearifan lokal Wonosobo, peserta didik dapat menganalisis berbagai bentuk kearifan lokal dan manfaatnya bagi kehidupan masyarakat dengan tepat.</p>
+      </div>
+      <div class="tp-card">
+        <div class="tp-badge c5">TP2</div>
+        <h3>Mengevaluasi Pentingnya Pelestarian (C5)</h3>
+        <p>Melalui soal pretest-posttest dan diskusi berbantuan Google Sites, peserta didik dapat mengevaluasi pentingnya pelestarian kearifan lokal Wonosobo dalam kehidupan masyarakat dengan tepat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MATERI KEARIFAN LOKAL ═══ -->
+<section class="section section-green" id="materi">
+  <div class="container">
+    <div class="section-eyebrow">Materi Pembelajaran</div>
+    <h2 class="section-title">Kearifan Lokal Wonosobo</h2>
+    <p class="section-desc">Klik salah satu kartu di bawah untuk mempelajari lebih dalam tentang setiap bentuk kearifan lokal!</p>
+    <div class="budaya-grid" id="budayaGrid"></div>
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-head">
+        <div class="detail-icon" id="dIco"></div>
+        <div>
+          <div class="detail-title" id="dTitle"></div>
+          <div class="detail-sub">Kearifan Lokal Kabupaten Wonosobo</div>
+        </div>
+      </div>
+      <div class="tag-row" id="dTags"></div>
+      <p class="detail-text" id="dText"></p>
+    </div>
+
+    <!-- Lembar Kerja Siswa -->
+    <div class="mt-32">
+      <div class="section-eyebrow">Lembar Kerja Siswa</div>
+      <h3 style="font-size:18px;font-weight:700;color:var(--text-main);margin-bottom:8px;margin-top:4px">Catat hasil eksplorasimu!</h3>
+      <p style="font-size:13px;color:var(--text-body);margin-bottom:16px">Setelah menjelajahi setiap kearifan lokal, tuliskan bentuk dan manfaatnya di tabel berikut.</p>
+      <div class="lk-wrap">
+        <div class="lk-head">
+          <h3>📝 Lembar Kerja — Kearifan Lokal Wonosobo</h3>
+          <p>Nama: _________________________ Kelas: ______ Tanggal: _____________</p>
+        </div>
+        <div class="lk-body">
+          <table class="lk-table">
+            <thead><tr><th style="width:28%">Nama Kearifan Lokal</th><th style="width:36%">Bentuk / Jenis</th><th style="width:36%">Manfaat bagi Masyarakat</th></tr></thead>
+            <tbody>
+              <tr><td><input type="text" placeholder="Contoh: Tari Lengger"></td><td><input type="text" placeholder="Kesenian tari tradisional"></td><td><input type="text" placeholder="Pelestarian seni budaya"></td></tr>
+              <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+              <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+              <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+              <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            </tbody>
+          </table>
+          <div class="flex-end mt-16">
+            <button class="btn-outline-green" onclick="printLK()">🖨️ Cetak Lembar Kerja</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO DOKUMENTASI ═══ -->
+<section class="section section-alt" id="video">
+  <div class="container">
+    <div class="section-eyebrow">Video Dokumentasi</div>
+    <h2 class="section-title">Saksikan Langsung Kearifan Lokal</h2>
+    <p class="section-desc">Tonton video dokumentasi tradisi dan kesenian khas Wonosobo untuk memperdalam pemahaman.</p>
+    <div class="video-grid">
+      <div class="vid-card">
+        <a class="vid-thumb" href="https://www.youtube.com/results?search_query=Tari+Lengger+Wonosobo" target="_blank" rel="noopener">
+          <div class="play-circle"><div class="play-triangle"></div></div>
+          <div class="yt-badge">▶ YouTube</div>
+        </a>
+        <div class="vid-info">
+          <h4>Tari Lengger Wonosobo</h4>
+          <p>Tradisi kesenian tari khas Wonosobo beserta makna budayanya.</p>
+        </div>
+      </div>
+      <div class="vid-card">
+        <a class="vid-thumb" href="https://www.youtube.com/results?search_query=Festival+Among+Tasik+Telaga+Menjer+Wonosobo" target="_blank" rel="noopener">
+          <div class="play-circle"><div class="play-triangle"></div></div>
+          <div class="yt-badge">▶ YouTube</div>
+        </a>
+        <div class="vid-info">
+          <h4>Festival Among Tasik</h4>
+          <p>Perayaan budaya tahunan di Telaga Menjer Wonosobo.</p>
+        </div>
+      </div>
+      <div class="vid-card">
+        <a class="vid-thumb" href="https://www.youtube.com/results?search_query=Carica+Wonosobo+kerajinan+lokal" target="_blank" rel="noopener">
+          <div class="play-circle"><div class="play-triangle"></div></div>
+          <div class="yt-badge">▶ YouTube</div>
+        </a>
+        <div class="vid-info">
+          <h4>Kerajinan Carica Dieng</h4>
+          <p>Proses pengolahan buah Carica khas Wonosobo.</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--amber-light);border-radius:var(--radius-md);padding:14px 18px;border:1.5px solid #fde68a;font-size:13px;color:#92400e;">
+      💡 <strong>Cara Embed Video di Google Sites:</strong> Klik "Sisipkan" → pilih "YouTube" → cari nama video → klik "Pilih" → sesuaikan ukuran.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KUIS INTERAKTIF ═══ -->
+<section class="section section-green" id="kuis">
+  <div class="container">
+    <div class="section-eyebrow">Kuis Interaktif</div>
+    <h2 class="section-title">Uji Pemahamanmu!</h2>
+    <p class="section-desc">Kerjakan pretest sebelum belajar, lalu posttest setelah mempelajari semua materi.</p>
+
+    <!-- Kuis Box -->
+    <div class="kuis-wrap" id="kuisBox">
+      <div class="kuis-header">
+        <div class="kuis-title" id="kuisTitle">Pretest — Uji Awal</div>
+        <div class="kuis-badge pre" id="kuisBadge">Sebelum Belajar</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="kuisBar" style="width:10%"></div>
+      </div>
+      <div class="kuis-question" id="kuisQ"></div>
+      <div class="kuis-options" id="kuisOpts"></div>
+      <div class="kuis-feedback" id="kuisFb"></div>
+      <div class="kuis-nav">
+        <span class="kuis-counter" id="kuisCtr">Soal 1 dari 5</span>
+        <button class="btn-next" id="kuisNext" onclick="nextSoal()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Hasil -->
+    <div class="hasil-wrap" id="hasilBox">
+      <div style="font-size:52px;margin-bottom:10px" id="hasilEmoji">🎉</div>
+      <div class="skor-ring">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="38" fill="none" stroke="#dcfce7" stroke-width="8"/>
+          <circle id="ringArc" cx="45" cy="45" r="38" fill="none" stroke="#1a6b3a" stroke-width="8"
+            stroke-dasharray="238.8" stroke-dashoffset="119.4" stroke-linecap="round"/>
+        </svg>
+        <div class="skor-num" id="hasilSkor">0/5</div>
+      </div>
+      <div class="hasil-title" id="hasilTitle">Hasil Pretest</div>
+      <div class="hasil-msg" id="hasilMsg"></div>
+      <div class="hasil-btns">
+        <button class="btn-green" id="btnPosttest" onclick="mulaiPosttest()">Lanjut Posttest</button>
+        <button class="btn-outline-green" onclick="resetKuis()">Ulangi dari Awal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PANDUAN PEMBUATAN ═══ -->
+<section class="section section-alt" id="panduan">
+  <div class="container">
+
+    <!-- Link Akses -->
+    <div class="section-eyebrow">Akses Website</div>
+    <h2 class="section-title">Link yang Bisa Dibuka Siapa Saja</h2>
+    <p class="section-desc">Bagikan link berikut kepada siswa — bisa dibuka di HP Android, iPhone, maupun laptop tanpa perlu login.</p>
+
+    <div class="link-bar">
+      <span class="link-bar-icon">🔗</span>
+      <div class="link-bar-text">
+        <div class="lb-label">Link Google Sites</div>
+        <a href="https://sites.google.com/view/kearifan-lokal-wonosobo" target="_blank" rel="noopener">
+          sites.google.com/view/kearifan-lokal-wonosobo
+        </a>
+      </div>
+      <button class="btn-copy" onclick="salinLink(this)">📋 Salin Link</button>
+    </div>
+
+    <div class="device-grid">
+      <div class="device-card"><span class="device-icon">📱</span><div class="dc-name">Android</div><div class="dc-note">Chrome / Firefox</div></div>
+      <div class="device-card"><span class="device-icon">🍎</span><div class="dc-name">iPhone / iPad</div><div class="dc-note">Safari / Chrome</div></div>
+      <div class="device-card"><span class="device-icon">💻</span><div class="dc-name">Laptop / PC</div><div class="dc-note">Semua browser</div></div>
+      <div class="device-card"><span class="device-icon">📺</span><div class="dc-name">Proyektor</div><div class="dc-note">Via laptop</div></div>
+    </div>
+
+    <!-- Langkah Pembuatan -->
+    <div class="section-eyebrow mt-32">Panduan Membuat Google Sites</div>
+    <h3 style="font-size:20px;font-weight:700;color:var(--text-main);margin-bottom:8px;margin-top:4px">Langkah demi langkah</h3>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:24px">Ikuti langkah-langkah berikut untuk membangun dan mempublikasikan websitemu sendiri.</p>
+    <div class="steps-list" id="stepsList"></div>
+
+    <!-- Checklist -->
+    <div class="mt-32">
+      <div class="section-eyebrow">Checklist Media</div>
+      <h3 style="font-size:20px;font-weight:700;color:var(--text-main);margin-bottom:18px;margin-top:4px">Media siap digunakan jika semua sudah ✓</h3>
+      <div class="check-grid" id="checkGrid"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner mt-32">
+      <div>
+        <h3>Siap menggunakan media ini?</h3>
+        <p>Buka situsnya sekarang dan mulai eksplorasi bersama siswa!</p>
+      </div>
+      <a href="https://sites.google.com/view/kearifan-lokal-wonosobo" target="_blank" rel="noopener" class="btn-hero-primary">Buka Google Sites →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-logo">🌿 Kearifan Lokal Wonosobo</div>
+  <p>
+    Media Pembelajaran IPAS Kelas IV SD · Bab 7: Keragaman Budaya dan Kearifan Lokal<br>
+    Dibuat oleh <strong style="color:rgba(255,255,255,.8)">Nasya Oktavia Romadhoni</strong> · NIM 2301050097<br>
+    Universitas PGRI Semarang · 2026<br><br>
+    <a href="https://sites.google.com/view/kearifan-lokal-wonosobo" class="ft-link" target="_blank" rel="noopener">
+      sites.google.com/view/kearifan-lokal-wonosobo
+    </a>
+  </p>
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const BUDAYA = [
+  { nm:"Tari Lengger", ico:"💃", bg:"#fff8f0", cat:"Kesenian tari",
+    manfaat:["Pelestarian seni","Identitas budaya","Pariwisata"],
+    txt:"Tari Lengger adalah tarian tradisional khas Wonosobo yang menggambarkan kehidupan masyarakat petani. Diiringi gamelan, tarian ini dipentaskan pada acara adat, panen raya, dan festival budaya. Tari Lengger memperkuat rasa kebanggaan terhadap budaya lokal dan menjadi daya tarik wisata yang dikenal luas." },
+  { nm:"Tradisi Tenongan", ico:"🧺", bg:"#f0faf4", cat:"Tradisi adat",
+    manfaat:["Gotong royong","Kebersamaan","Solidaritas"],
+    txt:"Tenongan adalah tradisi membawa makanan dalam keranjang bambu anyaman sebagai wujud kebersamaan dan gotong royong masyarakat Wonosobo. Dilakukan saat selamatan atau hari besar, tradisi ini mengajarkan nilai berbagi dan mempererat tali persaudaraan antarwarga." },
+  { nm:"Kerajinan Carica", ico:"🍈", bg:"#fffbf0", cat:"Produk lokal",
+    manfaat:["Ekonomi lokal","Kesejahteraan","Identitas daerah"],
+    txt:"Carica adalah buah khas dataran tinggi Dieng Wonosobo yang diolah menjadi manisan, sirup, dan produk premium lainnya. Kerajinan olahan Carica menjadi sumber penghidupan masyarakat sekaligus identitas unik Wonosobo yang dikenal hingga mancanegara dan mendukung perekonomian lokal." },
+  { nm:"Ruwat Bumi", ico:"🌱", bg:"#f0faf4", cat:"Upacara adat",
+    manfaat:["Spiritual","Kelestarian alam","Pemersatu warga"],
+    txt:"Ruwat Bumi adalah upacara adat sebagai wujud syukur kepada Tuhan atas hasil bumi yang melimpah. Upacara ini mengandung nilai spiritual mendalam, semangat kelestarian lingkungan, dan keharmonisan antara manusia dengan alam. Menjadi momen sakral pemersatu masyarakat desa di Wonosobo." },
+  { nm:"Festival Among Tasik", ico:"🏞️", bg:"#f0f5ff", cat:"Festival budaya",
+    manfaat:["Pariwisata","Pelestarian danau","Kebudayaan"],
+    txt:"Festival Among Tasik Telaga Menjer adalah perayaan budaya tahunan di tepi danau Menjer. Acara ini menggabungkan upacara adat, pertunjukan seni, dan doa bersama untuk menjaga kelestarian danau. Among Tasik menjadi ajang promosi wisata sekaligus memperkuat kecintaan masyarakat pada lingkungan." },
+  { nm:"Kesenian Ebeg", ico:"🐴", bg:"#fff0f5", cat:"Kesenian rakyat",
+    manfaat:["Tradisi leluhur","Komunitas seni","Hiburan rakyat"],
+    txt:"Ebeg atau kuda kepang adalah kesenian rakyat menggunakan anyaman bambu berbentuk kuda. Di Wonosobo, Ebeg dipentaskan dalam acara adat dan hiburan rakyat. Kesenian ini merawat warisan tradisi leluhur dan mempererat komunitas seni di berbagai pelosok daerah Wonosobo." },
+];
+
+const PRETEST = [
+  { q:"Apa yang dimaksud dengan kearifan lokal?",
+    o:["Ilmu pengetahuan modern dari kota besar","Nilai dan tradisi yang diwariskan turun-temurun oleh masyarakat setempat","Peraturan pemerintah daerah Wonosobo","Teknologi canggih untuk pertanian"],
+    a:1, fb:"✓ Benar! Kearifan lokal adalah pengetahuan dan nilai yang lahir dari masyarakat setempat dan diwariskan lintas generasi." },
+  { q:"Tari Lengger merupakan kesenian tradisional khas daerah mana?",
+    o:["Yogyakarta","Solo / Surakarta","Kabupaten Wonosobo","Semarang"],
+    a:2, fb:"✓ Tepat! Tari Lengger adalah ikon kesenian tari Kabupaten Wonosobo." },
+  { q:"Manfaat utama tradisi Tenongan bagi masyarakat Wonosobo adalah...",
+    o:["Meningkatkan penghasilan petani","Mempererat gotong royong dan kebersamaan warga","Mempercepat pembangunan desa","Menarik wisatawan asing"],
+    a:1, fb:"✓ Betul! Tenongan adalah tradisi berbagi yang mempererat kebersamaan dan gotong royong." },
+  { q:"Buah apa yang diolah menjadi produk kerajinan khas Wonosobo?",
+    o:["Salak","Durian","Carica","Manggis"],
+    a:2, fb:"✓ Benar! Carica adalah buah khas Dieng yang diolah menjadi berbagai produk bernilai tinggi." },
+  { q:"Upacara Ruwat Bumi mencerminkan hubungan antara...",
+    o:["Manusia dengan teknologi","Manusia dengan alam dan Tuhan","Petani dengan pedagang","Guru dengan murid"],
+    a:1, fb:"✓ Tepat! Ruwat Bumi adalah wujud syukur dan keharmonisan antara manusia, alam, dan Tuhan." },
+];
+
+const POSTTEST = [
+  { q:"Mengapa kearifan lokal Wonosobo perlu dilestarikan?",
+    o:["Supaya tidak ada budaya baru yang masuk","Agar nilai budaya dan kearifan leluhur tidak hilang di era modern","Karena diwajibkan pemerintah pusat","Untuk mencegah wisatawan datang"],
+    a:1, fb:"✓ Benar! Pelestarian menjaga identitas budaya dan nilai leluhur agar tidak punah." },
+  { q:"Festival Among Tasik Telaga Menjer bermanfaat untuk...",
+    o:["Membuang sampah ke danau","Menjaga kelestarian danau dan mempromosikan wisata budaya","Melarang orang berenang di danau","Membangun hotel di sekitar danau"],
+    a:1, fb:"✓ Tepat! Among Tasik memadukan pelestarian alam dan promosi wisata budaya Wonosobo." },
+  { q:"Dampak jika kearifan lokal tidak dilestarikan adalah...",
+    o:["Masyarakat jadi lebih modern","Nilai budaya dan identitas daerah akan hilang","Ekonomi daerah otomatis meningkat","Generasi muda makin kreatif"],
+    a:1, fb:"✓ Benar! Tanpa pelestarian, kearifan lokal punah dan identitas budaya daerah hilang." },
+  { q:"Siapa yang paling bertanggung jawab melestarikan kearifan lokal?",
+    o:["Hanya pemerintah daerah","Hanya seniman dan budayawan","Seluruh masyarakat termasuk generasi muda","Hanya orang tua dan kakek nenek"],
+    a:2, fb:"✓ Tepat! Pelestarian adalah tanggung jawab bersama, terutama generasi muda sebagai penerus." },
+  { q:"Kontribusi kerajinan Carica terhadap masyarakat Wonosobo adalah...",
+    o:["Merusak hutan Dieng","Meningkatkan ekonomi dan memperkuat identitas khas daerah","Membuat harga tanah naik","Mengakibatkan kekeringan dataran tinggi"],
+    a:1, fb:"✓ Benar! Olahan Carica memberi manfaat ekonomi sekaligus menjadi produk unggulan Wonosobo." },
+];
+
+const STEPS = [
+  { t:"Buka Google Sites", d:"Kunjungi sites.google.com, masuk dengan akun Google. Klik '+ Buat situs baru' atau mulai dari template 'Kosong'." },
+  { t:"Beri nama & atur tema tampilan", d:"Ketik nama situs: 'Kearifan Lokal Wonosobo'. Pilih tema warna hijau agar mencerminkan alam Wonosobo. Tambahkan header dengan foto alam atau budaya lokal." },
+  { t:"Buat halaman-halaman", d:"Tambahkan halaman: Beranda, Materi Kearifan Lokal, Video Dokumentasi, Kuis Interaktif. Klik panel 'Halaman' di kanan → '+ Halaman baru'." },
+  { t:"Tambahkan konten materi", d:"Masukkan teks, foto, dan deskripsi: Tari Lengger, Tenongan, Carica, Ruwat Bumi, Among Tasik, Ebeg. Gunakan layout dua kolom agar lebih menarik dan mudah dibaca." },
+  { t:"Embed video YouTube", d:"Di halaman Video, klik 'Sisipkan' → 'YouTube'. Cari video kearifan lokal Wonosobo, pilih, dan konfirmasi. Tambahkan keterangan di bawah setiap video." },
+  { t:"Buat Google Forms kuis", d:"Buka forms.google.com. Buat soal pretest dan posttest masing-masing 5 soal pilihan ganda. Aktifkan opsi 'Skor otomatis' dan 'Umpan balik jawaban benar'." },
+  { t:"Embed Google Forms ke Google Sites", d:"Di Google Sites klik 'Sisipkan' → 'Google Drive' → pilih formulir kuis yang sudah dibuat. Sesuaikan ukuran tampilan embed agar nyaman di HP maupun laptop." },
+  { t:"Publikasikan situs", d:"Klik tombol 'Publikasikan' di kanan atas. Isi alamat situs: 'kearifan-lokal-wonosobo'. Pilih 'Siapa saja di internet dapat melihat situs ini'. Klik Publikasikan." },
+  { t:"Bagikan link ke siswa", d:"Salin link: sites.google.com/view/kearifan-lokal-wonosobo. Bagikan via grup WhatsApp kelas atau tampilkan di proyektor saat memulai pembelajaran." },
+];
+
+const CHECKS = [
+  "Google Sites sudah dipublikasikan dan bisa dibuka orang lain",
+  "Semua halaman tersusun: Beranda, Materi, Video, Kuis",
+  "Foto dan ilustrasi kearifan lokal Wonosobo sudah dipasang",
+  "Video YouTube sudah di-embed di halaman video",
+  "Google Forms pretest (5 soal) sudah selesai dibuat",
+  "Google Forms posttest (5 soal) sudah selesai dibuat",
+  "Google Forms sudah di-embed di halaman kuis Google Sites",
+  "Tampilan responsif sudah dicek di HP dan laptop",
+  "Lembar kerja siswa sudah disiapkan (cetak dan/atau digital)",
+  "Uji coba media bersama 3–5 siswa sudah dilakukan & direvisi",
+];
+
+// ─── RENDER BUDAYA ──────────────────────────────────────
+function renderBudaya() {
+  document.getElementById('budayaGrid').innerHTML = BUDAYA.map((b, i) => `
+    <div class="b-card" id="bc${i}" onclick="pilihBudaya(${i})">
+      <div class="b-img" style="background:${b.bg}">${b.ico}</div>
+      <div class="b-body">
+        <div class="b-name">${b.nm}</div>
+        <div class="b-cat">${b.cat}</div>
+      </div>
+    </div>`).join('');
+}
+
+function pilihBudaya(i) {
+  document.querySelectorAll('.b-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('bc'+i).classList.add('selected');
+  const b = BUDAYA[i];
+  document.getElementById('dIco').textContent = b.ico;
+  document.getElementById('dTitle').textContent = b.nm;
+  document.getElementById('dTags').innerHTML = b.manfaat.map(m => `<span class="tag">${m}</span>`).join('');
+  document.getElementById('dText').textContent = b.txt;
+  const panel = document.getElementById('detailPanel');
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ─── KUIS ───────────────────────────────────────────────
+let cSoal = 0, skor = 0, qData = PRETEST, isPost = false, sudahJawab = false;
+
+function renderSoal() {
+  const q = qData[cSoal];
+  document.getElementById('kuisQ').textContent = (cSoal+1) + '. ' + q.q;
+  document.getElementById('kuisCtr').textContent = `Soal ${cSoal+1} dari ${qData.length}`;
+  document.getElementById('kuisBar').style.width = Math.round((cSoal+1)/qData.length*100) + '%';
+  const L = ['A','B','C','D'];
+  document.getElementById('kuisOpts').innerHTML = q.o.map((o,i) =>
+    `<button class="kuis-opt" id="op${i}" onclick="pilihJawaban(${i})">
+      <span class="opt-letter">${L[i]}</span>${o}
+    </button>`).join('');
+  document.getElementById('kuisFb').className = 'kuis-feedback';
+  document.getElementById('kuisFb').textContent = '';
+  document.getElementById('kuisNext').style.display = 'none';
+  sudahJawab = false;
+}
+
+function pilihJawaban(i) {
+  if (sudahJawab) return;
+  sudahJawab = true;
+  const q = qData[cSoal];
+  document.querySelectorAll('.kuis-opt').forEach((o, j) => {
+    if (j === q.a) o.classList.add('correct');
+    else if (j === i && i !== q.a) o.classList.add('wrong');
+    o.disabled = true;
+  });
+  const fb = document.getElementById('kuisFb');
+  if (i === q.a) { skor++; fb.textContent = q.fb; fb.className = 'kuis-feedback show ok'; }
+  else { fb.textContent = '✗ Kurang tepat. ' + q.fb; fb.className = 'kuis-feedback show no'; }
+  document.getElementById('kuisNext').style.display = 'inline-block';
+}
+
+function nextSoal() {
+  cSoal++;
+  if (cSoal >= qData.length) tampilHasil();
+  else renderSoal();
+}
+
+function tampilHasil() {
+  document.getElementById('kuisBox').style.display = 'none';
+  const h = document.getElementById('hasilBox');
+  h.classList.add('show');
+  document.getElementById('hasilSkor').textContent = skor + '/' + qData.length;
+  const pct = skor / qData.length;
+  const offset = 238.8 - (pct * 238.8);
+  document.getElementById('ringArc').style.strokeDashoffset = offset.toFixed(1);
+  document.getElementById('hasilTitle').textContent = isPost ? 'Hasil Posttest' : 'Hasil Pretest';
+  document.getElementById('hasilEmoji').textContent = pct >= .8 ? '🎉' : pct >= .6 ? '👍' : '📚';
+  document.getElementById('hasilMsg').textContent = isPost
+    ? (pct >= .8 ? 'Luar biasa! Pemahamanmu meningkat pesat setelah belajar materi!' : 'Terus semangat! Pelajari kembali materi kearifan lokal Wonosobo.')
+    : `Skor kamu: ${skor} dari ${qData.length}. Setelah mempelajari semua materi, kerjakan Posttest!`;
+  if (isPost) document.getElementById('btnPosttest').style.display = 'none';
+  h.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function mulaiPosttest() {
+  isPost = true; cSoal = 0; skor = 0; qData = POSTTEST;
+  document.getElementById('hasilBox').classList.remove('show');
+  document.getElementById('kuisBox').style.display = 'block';
+  document.getElementById('kuisTitle').textContent = 'Posttest — Uji Akhir';
+  document.getElementById('kuisBadge').className = 'kuis-badge post';
+  document.getElementById('kuisBadge').textContent = 'Setelah Belajar';
+  renderSoal();
+  document.getElementById('kuis').scrollIntoView({ behavior:'smooth' });
+}
+
+function resetKuis() {
+  isPost = false; cSoal = 0; skor = 0; qData = PRETEST;
+  document.getElementById('hasilBox').classList.remove('show');
+  document.getElementById('kuisBox').style.display = 'block';
+  document.getElementById('kuisTitle').textContent = 'Pretest — Uji Awal';
+  document.getElementById('kuisBadge').className = 'kuis-badge pre';
+  document.getElementById('kuisBadge').textContent = 'Sebelum Belajar';
+  document.getElementById('btnPosttest').style.display = 'inline-block';
+  renderSoal();
+}
+
+// ─── STEPS & CHECKLIST ──────────────────────────────────
+function renderSteps() {
+  document.getElementById('stepsList').innerHTML = STEPS.map((s, i) => `
+    <div class="step-row" style="animation-delay:${i*.06}s">
+      <div class="step-num">${i+1}</div>
+      <div class="step-body"><h4>${s.t}</h4><p>${s.d}</p></div>
+    </div>`).join('');
+}
+
+function renderChecklist() {
+  const check = `<svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>`;
+  document.getElementById('checkGrid').innerHTML = CHECKS.map(c => `
+    <div class="check-item">
+      <div class="check-icon">${check}</div>
+      <span>${c}</span>
+    </div>`).join('');
+}
+
+// ─── NAVBAR ─────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// Highlight active nav on scroll
+const sections = ['beranda','cp','materi','video','kuis','panduan'];
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 80;
+  const navLinks = document.querySelectorAll('.nav-link');
+  const map = { beranda:'#beranda', cp:'#beranda', materi:'#materi', video:'#video', kuis:'#kuis', panduan:'#panduan' };
+  let cur = 'beranda';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= y) cur = map[id] ? id : cur;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#'+cur || l.getAttribute('href') === map[cur]);
+  });
+});
+
+// ─── SALIN LINK ─────────────────────────────────────────
+function salinLink(btn) {
+  navigator.clipboard && navigator.clipboard.writeText('https://sites.google.com/view/kearifan-lokal-wonosobo');
+  const orig = btn.textContent;
+  btn.textContent = '✅ Tersalin!';
+  setTimeout(() => btn.textContent = orig, 2000);
+}
+
+// ─── CETAK LK ───────────────────────────────────────────
+function printLK() { window.print(); }
+
+// ─── INIT ────────────────────────────────────────────────
+renderBudaya();
+renderSoal();
+renderSteps();
+renderChecklist();
+</script>
+</body>
+</html>
